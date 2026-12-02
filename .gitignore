@@ -1,0 +1,15 @@
+# 비밀 정보
+.env
+*.key
+secrets/
+*credentials*.json
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+~$*
+
+# 테스트용 강의 PDF (저작권 자료는 올리지 않음)
+test-pdfs/

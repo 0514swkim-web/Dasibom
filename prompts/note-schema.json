@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "key_concepts", "prerequisites", "review_questions"],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "key_concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "definition", "why_important", "example"],
+        "properties": {
+          "name": { "type": "string" },
+          "definition": { "type": "string" },
+          "why_important": { "type": "string" },
+          "example": { "type": "string" }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "learned_on"],
+        "properties": {
+          "name": { "type": "string" },
+          "learned_on": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "review_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "type", "question", "choices", "answer", "explanation"],
+        "properties": {
+          "stage": { "type": "integer", "enum": [0, 1, 2, 3, 4] },
+          "type": { "type": "string", "enum": ["multiple_choice", "short_answer"] },
+          "question": { "type": "string" },
+          "choices": { "type": "array", "items": { "type": "string" } },
+          "answer": { "type": "string" },
+          "explanation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

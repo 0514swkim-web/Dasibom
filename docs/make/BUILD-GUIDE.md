@@ -64,7 +64,7 @@ Make → **Create a new scenario** → 이름 `다시봄 A 업로드 처리`
 | # | 앱 › 모듈 | 설정 |
 |---|---|---|
 | 1 | Google Drive › **Watch Files in a Folder** | Folder: `다시봄/01_업로드`, Watch: By created date, Limit: 1 |
-| 2 | Text Parser › **Match Pattern** | Pattern: `^(\d{8})_(.+)_p(\d+)-(\d+)\.pdf$` · Text: `{{1.name}}` · Global match: No |
+| 2 | Text Parser › **Match Pattern** | Pattern: `^(\d{8})_(.+?)_p(\d+)-(\d+)(?:\.pdf)+$` · Text: `{{1.name}}` · Global match: No (`.pdf.pdf`처럼 확장자가 두 번 붙어도 통과) |
 | 3 | Google Drive › **Download a File** | File ID: `{{1.id}}` |
 | 4 | HTTP › **Make a request** | 아래 4번 설정 |
 | 5 | JSON › **Parse JSON** | 아래 5번 설정 |

@@ -1,0 +1,36 @@
+{
+  "summary": "요약",
+  "key_concepts": [
+    {
+      "name": "개념",
+      "definition": "정의",
+      "why_important": "이유",
+      "example": "예시"
+    }
+  ],
+  "prerequisites": [
+    {
+      "name": "이전 개념",
+      "learned_on": "20261201"
+    }
+  ],
+  "note_text": "본문",
+  "remind": {
+    "d1": {
+      "question": "질문",
+      "answer": "정답"
+    },
+    "d3": {
+      "question": "질문",
+      "answer": "정답"
+    },
+    "d7": {
+      "question": "질문",
+      "answer": "정답"
+    },
+    "d14": {
+      "question": "질문",
+      "answer": "정답"
+    }
+  }
+}

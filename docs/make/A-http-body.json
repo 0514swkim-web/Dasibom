@@ -1,0 +1,31 @@
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "fallbacks": "default",
+  "output_config": {
+    "effort": "medium",
+    "format": {
+      "type": "json_schema",
+      "schema": {"type": "object", "additionalProperties": false, "required": ["summary", "key_concepts", "prerequisites", "note_text", "remind"], "properties": {"summary": {"type": "string"}, "key_concepts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "definition", "why_important", "example"], "properties": {"name": {"type": "string"}, "definition": {"type": "string"}, "why_important": {"type": "string"}, "example": {"type": "string"}}}}, "prerequisites": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "learned_on"], "properties": {"name": {"type": "string"}, "learned_on": {"type": ["string", "null"]}}}}, "note_text": {"type": "string"}, "remind": {"type": "object", "additionalProperties": false, "required": ["d1", "d3", "d7", "d14"], "properties": {"d1": {"type": "object", "additionalProperties": false, "required": ["question", "answer"], "properties": {"question": {"type": "string"}, "answer": {"type": "string"}}}, "d3": {"type": "object", "additionalProperties": false, "required": ["question", "answer"], "properties": {"question": {"type": "string"}, "answer": {"type": "string"}}}, "d7": {"type": "object", "additionalProperties": false, "required": ["question", "answer"], "properties": {"question": {"type": "string"}, "answer": {"type": "string"}}}, "d14": {"type": "object", "additionalProperties": false, "required": ["question", "answer"], "properties": {"question": {"type": "string"}, "answer": {"type": "string"}}}}}}}
+    }
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "document",
+          "source": {
+            "type": "base64",
+            "media_type": "application/pdf",
+            "data": "{{toString(3.data; \"base64\")}}"
+          }
+        },
+        {
+          "type": "text",
+          "text": "첨부한 PDF는 대학 강의 자료다. 오늘 수업 범위는 {{2.$3}}쪽부터 {{2.$4}}쪽까지, 과목은 「{{2.$2}}」, 수업 날짜는 {{2.$1}}이다.\n오늘 범위만 대상으로, 학생이 5분 안에 다시 읽을 수 있는 한국어 복습노트를 만들어 줘.\n- summary: 무엇을 왜 배웠는지 흐름이 이어지게 3~5문장으로 요약\n- key_concepts: 오늘 처음 나온 중요한 개념 3~6개. 각각 정의, 중요한 이유, 짧은 예시\n- prerequisites: 오늘 내용을 이해하는 데 필요한 이전 개념. 배운 날짜를 모르면 learned_on은 null\n- note_text: 메일과 Notion에 그대로 넣을 복습노트 본문. [요약] [중요 개념] [선수 지식] [오늘의 확인 문제 2개(정답 포함)] 순서로, 1500자 이내, 항목은 줄바꿈으로 구분\n- remind: 망각곡선 리마인드 문제. d1(1일 뒤)·d3(3일 뒤)는 개념 확인, d7은 적용, d14는 다른 개념과 연결하는 문제. 각각 question과 answer(해설 한 줄 포함)\nPDF에 없는 내용을 사실처럼 만들어 내지 마."
+        }
+      ]
+    }
+  ]
+}

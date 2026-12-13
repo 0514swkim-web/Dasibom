@@ -29,7 +29,7 @@
 두 번째 탭 **`진도`** 의 A1 셀에 아래 수식 (과목별 누적 쪽 수 · 학습 일수 · 마지막 학습일):
 
 ```
-=QUERY(복습일정!B2:E, "select C, sum(E), count(B), max(B) where C is not null group by C label C '과목', sum(E) '누적 쪽 수', count(B) '학습 일수', max(B) '마지막 학습일'", 0)
+=QUERY(복습일정!B1:E, "select C, sum(E), count(B), max(B) where C is not null group by C label sum(E) '누적 쪽 수', count(B) '학습 일수', max(B) '마지막 학습일'", 1)
 ```
 
 ### 0-5. Notion 학습노트 DB
@@ -190,13 +190,13 @@ Spreadsheet `다시봄_복습`, Sheet `복습일정`, Table contains headers: Ye
 
 | 열 | 값 |
 |---|---|
-| 단계 | `{{1.단계 + 1}}` |
-| 다음복습일 | `{{if(1.단계 >= 4; ""; formatDate(addDays(now; switch(1.단계; 1; 2; 2; 4; 3; 7)); "YYYYMMDD"))}}` |
-| 상태 | `{{if(1.단계 >= 4; "완료"; "진행")}}` |
+| 단계 | ``{{parseNumber(1.`6`) + 1}}`` |
+| 다음복습일 | ``{{if(1.`6` >= 4; ""; formatDate(addDays(now; switch(1.`6`; 1; 2; 2; 4; 3; 7)); "YYYYMMDD"))}}`` |
+| 상태 | ``{{if(1.`6` >= 4; "완료"; "진행")}}`` |
 | 마지막발송일 | `{{formatDate(now; "YYYY-MM-DD")}}` |
 
 간격: 1일 차를 보내면 2일 뒤(3일 차), 3일 차 뒤 4일(7일 차), 7일 차 뒤 7일(14일 차), 14일 차를 보내면 완료.
-(Make 패널에서는 열 이름 대신 `1.단계`처럼 Search Rows 출력 항목을 클릭해 넣는다.)
+> Make는 시트 열을 0부터 시작하는 열 번호로 기억한다 (A=`0`, C=`2` 과목, G=`6` 단계, J~Q=`9`~`16`). ``1.`6` ``처럼 쓰면 붙여 넣어도 칩으로 바뀐다. 시트 값은 글자로 읽히므로 더할 때는 `parseNumber()`를 쓴다 (안 쓰면 `1+1`이 `11`이 된다).
 
 ### 3. Text Aggregator (메일 본문 묶기)
 - Source module: **1. Search Rows**
@@ -204,10 +204,10 @@ Spreadsheet `다시봄_복습`, Sheet `복습일정`, Table contains headers: Ye
 - Text:
 
 ```
-<h3>{{1.과목}} {{1.범위}} · {{switch(1.단계; 1; "1일 차"; 2; "3일 차"; 3; "7일 차"; 4; "14일 차")}} 복습</h3>
-<p><b>Q.</b> {{switch(1.단계; 1; 1.Q1; 2; 1.Q3; 3; 1.Q7; 4; 1.Q14)}}</p>
-<p style="color:#999">정답 · 해설: {{switch(1.단계; 1; 1.A1; 2; 1.A3; 3; 1.A7; 4; 1.A14)}}</p>
-<p><a href="{{1.Notion}}">노트 다시 보기</a></p><hr>
+<h3>{{1.`2`}} {{1.`3`}} · {{1.`6`}}단계 복습</h3>
+<p><b>Q.</b> {{switch(1.`6`; 1; 1.`9`; 2; 1.`11`; 3; 1.`13`; 4; 1.`15`)}}</p>
+<p style="color:#999">정답 · 해설: {{switch(1.`6`; 1; 1.`10`; 2; 1.`12`; 3; 1.`14`; 4; 1.`16`)}}</p>
+<p><a href="{{1.`5`}}">노트 다시 보기</a></p><hr>
 ```
 
 ### 4. Gmail › Send an Email

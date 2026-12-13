@@ -41,30 +41,40 @@
 ├─ README.md               이 문서
 ├─ docs/
 │  ├─ proposal/            기획안 PDF (발표 자료)
+│  ├─ report/              최종 보고서 PPT와 생성 스크립트
+│  ├─ make/                Make 구축 가이드 · Claude 요청 본문
 │  ├─ schedule.md          과제 일정 · 진행 체크리스트
 │  ├─ data-model.md        Notion DB / Google Sheets 구조
 │  └─ claude-api.md        HTTP 모듈 설정과 요청 본문
 ├─ scenarios/              시나리오 A~D 모듈별 구현 메모
 ├─ prompts/                Claude 프롬프트와 출력 JSON 스키마
-├─ blueprints/             Make에서 Export한 시나리오 블루프린트(.json)
+├─ blueprints/             Make에서 Export한 시나리오 블루프린트(.json, API 키 제거)
 └─ screenshots/            실행 화면 캡처
 ```
 
 ## 진행 현황
 
-일정과 체크리스트는 [docs/schedule.md](docs/schedule.md)에서 관리한다.
+일정과 체크리스트는 [docs/schedule.md](docs/schedule.md), 실제 구축 순서는 [docs/make/BUILD-GUIDE.md](docs/make/BUILD-GUIDE.md)에 정리했다.
 
 | 마감 | 항목 | 상태 |
 |---|---|---|
-| ~11/25 | 기초 설정 (앱 연결, Notion DB · Sheets 생성, HTTP 호출 테스트) | ⬜ |
-| **12/4** | **기획안 발표** (PPT 5~10장, 설계 · 구현 범위 공유. 시연은 발표 이후) | ⬜ |
-| ~12/9 | 시나리오 A~D | ⬜ |
-| **12/13 18:00** | **최종 제출** (사이버캠퍼스: 블루프린트 · 실행 화면 · 시연 영상) | ⬜ |
+| **12/4** | **기획안 발표** (PPT, 설계 · 구현 범위 공유) | ✅ |
+| 12/13 | 시나리오 A 업로드 처리 (9개 모듈, 실행 확인) | ✅ |
+| 12/13 | 시나리오 B 매일 리마인드 (4개 모듈, 매일 08:00 Active) | ✅ |
+| – | 시나리오 C · D | 설계만 |
+| **12/13 19:00** | **최종 제출** ([최종 보고서](docs/report/Dasibom_최종보고서.pptx) · [블루프린트](blueprints/) · [실행 화면](screenshots/) · 시연 영상) | ⬜ 시연 영상 남음 |
+
+### 실행 화면
+
+| 시나리오 A | 시나리오 B |
+|---|---|
+| ![A](screenshots/A-scenario.png) | ![B](screenshots/B-scenario.png) |
+| ![A 메일](screenshots/A-mail.png) | ![B 메일](screenshots/B-mail.png) |
 
 ## 구현 범위
 
-- **필수**: 시나리오 A · B · C, 정상 · 가벼운 모드, 하루 상한
-- **가능하면**: 복귀 모드 압축 노트, 시나리오 D 주간 분석
+- **구현**: 시나리오 A · B, 하루 상한(5개), 밀린 복습 우선, 망각곡선 1 · 3 · 7 · 14일
+- **설계만**: 시나리오 C(버튼 응답, 가벼운 · 복귀 모드), D(주간 분석)
 - **기획안에만**: 간격 배수 튜닝, 모드 전환 기준 실험
 
 ## 보안 메모

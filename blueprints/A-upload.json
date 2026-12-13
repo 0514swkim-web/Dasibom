@@ -1,0 +1,2992 @@
+{
+  "name": "다시봄 A 업로드 처리",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-drive:watchFilesInAFolder",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 13922468,
+        "select": "create",
+        "destination": "drive",
+        "mimeType": "all",
+        "limit": 1,
+        "folderId": "/16uTyQe8VfETSEfn6asuOH4oBVHCegFeJ/1LzzOrulv0Djr62pWr4DZg2aQqYC8uh7q"
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "24c2bb681757e257",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google Drive me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google-drive"
+              }
+            },
+            "select": {
+              "label": "By Created Time"
+            },
+            "destination": {
+              "label": "My Drive"
+            },
+            "mimeType": {
+              "label": "All"
+            },
+            "folderId": {
+              "path": [
+                "다시봄",
+                "01_업로드"
+              ]
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted,google-drive",
+            "label": "Connection",
+            "required": true
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Watch Files",
+            "required": true,
+            "validate": {
+              "enum": [
+                "create",
+                "modify"
+              ]
+            }
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "mimeType",
+            "type": "select",
+            "label": "File Types to Watch",
+            "required": true,
+            "validate": {
+              "enum": [
+                "all",
+                "document",
+                "spreadsheet",
+                "slide",
+                "drawing"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit",
+            "required": true
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "Select the Folder to be Watched",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "regexp:Parser",
+      "version": 1,
+      "parameters": {
+        "pattern": "^(\\d{8})_(.+?)_p(\\d+)-(\\d+)(?:\\.pdf)+$",
+        "global": false,
+        "sensitive": false,
+        "multiline": false,
+        "singleline": false,
+        "continueWhenNoRes": false
+      },
+      "mapper": {
+        "text": "{{1.name}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "58c05a3e8a36e063",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {},
+        "parameters": [
+          {
+            "name": "pattern",
+            "type": "text",
+            "label": "Pattern",
+            "required": true
+          },
+          {
+            "name": "global",
+            "type": "boolean",
+            "label": "Global match",
+            "required": true
+          },
+          {
+            "name": "sensitive",
+            "type": "boolean",
+            "label": "Case sensitive",
+            "required": true
+          },
+          {
+            "name": "multiline",
+            "type": "boolean",
+            "label": "Multiline",
+            "required": true
+          },
+          {
+            "name": "singleline",
+            "type": "boolean",
+            "label": "Singleline",
+            "required": true
+          },
+          {
+            "name": "continueWhenNoRes",
+            "type": "boolean",
+            "label": "Continue the execution of the route even if the module finds no matches",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "text",
+            "type": "text",
+            "label": "Text"
+          }
+        ],
+        "interface": [
+          {
+            "type": "text",
+            "name": "$1",
+            "label": "$1"
+          },
+          {
+            "type": "text",
+            "name": "$2",
+            "label": "$2"
+          },
+          {
+            "type": "text",
+            "name": "$3",
+            "label": "$3"
+          },
+          {
+            "type": "text",
+            "name": "$4",
+            "label": "$4"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-drive:getAFile",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 13922468
+      },
+      "mapper": {
+        "select": "map",
+        "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "formatDrawings": "image/jpeg",
+        "file": "{{1.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "ec47f3321d88a8f6",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google Drive me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google-drive"
+              }
+            }
+          },
+          "expect": {
+            "select": {
+              "label": "Enter manually"
+            },
+            "formatDocuments": {
+              "label": "MS Word Document"
+            },
+            "formatSpreadsheets": {
+              "label": "MS Excel"
+            },
+            "formatPresentations": {
+              "label": "MS PowerPoint"
+            },
+            "formatDrawings": {
+              "label": "JPEG"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted,google-drive",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Enter a File ID",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "formatDocuments",
+            "type": "select",
+            "label": "Convert Google Documents Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/pdf",
+                "application/vnd.oasis.opendocument.text",
+                "text/html",
+                "text/plain",
+                "application/rtf",
+                "text/markdown"
+              ]
+            }
+          },
+          {
+            "name": "formatSpreadsheets",
+            "type": "select",
+            "label": "Convert Google Spreadsheets Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "application/x-vnd.oasis.opendocument.spreadsheet",
+                "application/pdf",
+                "text/csv"
+              ]
+            }
+          },
+          {
+            "name": "formatPresentations",
+            "type": "select",
+            "label": "Convert Google Slides Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                "application/pdf"
+              ]
+            }
+          },
+          {
+            "name": "formatDrawings",
+            "type": "select",
+            "label": "Convert Google Drawings Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/svg+xml",
+                "application/pdf"
+              ]
+            }
+          },
+          {
+            "name": "file",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:MakeRequest",
+      "version": 4,
+      "parameters": {
+        "authenticationType": "noAuth",
+        "tlsType": ""
+      },
+      "mapper": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "post",
+        "headers": [
+          {
+            "name": "x-api-key",
+            "value": "<YOUR_ANTHROPIC_API_KEY>"
+          },
+          {
+            "name": "anthropic-version",
+            "value": "2026-10-21"
+          },
+          {
+            "name": "anthropic-beta",
+            "value": "server-side-fallback-2026-07-01"
+          }
+        ],
+        "contentType": "json",
+        "parseResponse": true,
+        "stopOnHttpError": true,
+        "timeout": "300",
+        "allowRedirects": true,
+        "shareCookies": false,
+        "requestCompressedContent": true,
+        "inputMethod": "jsonString",
+        "jsonStringBodyContent": "{\n  \"model\": \"claude-opus-5-5\",\n  \"max_tokens\": 16000,\n  \"fallbacks\": \"default\",\n  \"output_config\": {\n    \"effort\": \"medium\",\n    \"format\": {\n      \"type\": \"json_schema\",\n      \"schema\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"key_concepts\", \"prerequisites\", \"note_text\", \"remind\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"key_concepts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"name\", \"definition\", \"why_important\", \"example\"], \"properties\": {\"name\": {\"type\": \"string\"}, \"definition\": {\"type\": \"string\"}, \"why_important\": {\"type\": \"string\"}, \"example\": {\"type\": \"string\"}}}}, \"prerequisites\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"name\", \"learned_on\"], \"properties\": {\"name\": {\"type\": \"string\"}, \"learned_on\": {\"type\": [\"string\", \"null\"]}}}}, \"note_text\": {\"type\": \"string\"}, \"remind\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"d1\", \"d3\", \"d7\", \"d14\"], \"properties\": {\"d1\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"question\", \"answer\"], \"properties\": {\"question\": {\"type\": \"string\"}, \"answer\": {\"type\": \"string\"}}}, \"d3\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"question\", \"answer\"], \"properties\": {\"question\": {\"type\": \"string\"}, \"answer\": {\"type\": \"string\"}}}, \"d7\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"question\", \"answer\"], \"properties\": {\"question\": {\"type\": \"string\"}, \"answer\": {\"type\": \"string\"}}}, \"d14\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"question\", \"answer\"], \"properties\": {\"question\": {\"type\": \"string\"}, \"answer\": {\"type\": \"string\"}}}}}}}\n    }\n  },\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"document\",\n          \"source\": {\n            \"type\": \"base64\",\n            \"media_type\": \"application/pdf\",\n            \"data\": \"{{toString(4.data; \"base64\")}}\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"첨부한 PDF는 대학 강의 자료다. 오늘 수업 범위는 {{3.$3}}쪽부터 {{3.$4}}쪽까지, 과목은 「{{3.$2}}」, 수업 날짜는 {{3.$1}}이다.\\n오늘 범위만 대상으로, 학생이 5분 안에 다시 읽을 수 있는 한국어 복습노트를 만들어 줘.\\n- summary: 무엇을 왜 배웠는지 흐름이 이어지게 3~5문장으로 요약\\n- key_concepts: 오늘 처음 나온 중요한 개념 3~6개. 각각 정의, 중요한 이유, 짧은 예시\\n- prerequisites: 오늘 내용을 이해하는 데 필요한 이전 개념. 배운 날짜를 모르면 learned_on은 null\\n- note_text: 메일과 Notion에 그대로 넣을 복습노트 본문. [요약] [중요 개념] [선수 지식] [오늘의 확인 문제 2개(정답 포함)] 순서로, 1500자 이내, 항목은 줄바꿈으로 구분\\n- remind: 망각곡선 리마인드 문제. d1(1일 뒤)·d3(3일 뒤)는 개념 확인, d7은 적용, d14는 다른 개념과 연결하는 문제. 각각 question과 answer(해설 한 줄 포함)\\nPDF에 없는 내용을 사실처럼 만들어 내지 마.\"\n        }\n      ]\n    }\n  ]\n}\n"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "68ad23e3e777680",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "authenticationType": {
+              "label": "No authenticationUse when no credentials are required for the request."
+            },
+            "tlsType": {
+              "label": "Empty"
+            }
+          },
+          "expect": {
+            "method": {
+              "mode": "chose",
+              "label": "POST"
+            },
+            "headers": {
+              "mode": "chose",
+              "items": [
+                null,
+                null,
+                null
+              ]
+            },
+            "queryParameters": {
+              "mode": "chose"
+            },
+            "contentType": {
+              "label": "application/jsonEnter data in the JSON format, as a string or using a data structure."
+            },
+            "parseResponse": {
+              "mode": "chose"
+            },
+            "stopOnHttpError": {
+              "mode": "chose"
+            },
+            "allowRedirects": {
+              "mode": "chose"
+            },
+            "shareCookies": {
+              "mode": "chose"
+            },
+            "requestCompressedContent": {
+              "mode": "chose"
+            },
+            "inputMethod": {
+              "label": "JSON stringEnter the JSON body as a raw text string. If values contain JSON reserved characters, you must escape them manually."
+            },
+            "paginationType": {
+              "label": "Empty"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "authenticationType",
+            "type": "select",
+            "label": "Authentication type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "noAuth",
+                "apiKeyConnection",
+                "basicAuthConnection",
+                "oAuth",
+                "apiKey",
+                "basicAuth"
+              ]
+            }
+          },
+          {
+            "name": "tlsType",
+            "type": "select",
+            "label": "Transport layer security (TLS)",
+            "validate": {
+              "enum": [
+                "mTls",
+                "tls"
+              ]
+            }
+          },
+          {
+            "name": "proxyKeychain",
+            "type": "keychain:proxy",
+            "label": "Proxy"
+          }
+        ],
+        "expect": [
+          {
+            "name": "url",
+            "type": "url",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "get",
+                "head",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "options"
+              ]
+            }
+          },
+          {
+            "name": "headers",
+            "type": "array",
+            "label": "Headers",
+            "spec": {
+              "name": "value",
+              "label": "Header",
+              "type": "collection",
+              "spec": [
+                {
+                  "name": "name",
+                  "label": "Name",
+                  "type": "text",
+                  "required": true,
+                  "validate": {
+                    "pattern": "^[-!#$%&'*+.^_`|~0-9A-Za-z]+$"
+                  }
+                },
+                {
+                  "name": "value",
+                  "label": "Value",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          {
+            "name": "queryParameters",
+            "type": "array",
+            "label": "Query parameters",
+            "spec": {
+              "name": "value",
+              "label": "Parameter",
+              "type": "collection",
+              "spec": [
+                {
+                  "name": "name",
+                  "label": "Name",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "value",
+                  "label": "Value",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          {
+            "name": "contentType",
+            "type": "select",
+            "label": "Body content type",
+            "validate": {
+              "enum": [
+                "json",
+                "multipart",
+                "urlEncoded",
+                "custom"
+              ]
+            }
+          },
+          {
+            "name": "parseResponse",
+            "type": "boolean",
+            "label": "Parse response",
+            "required": true
+          },
+          {
+            "name": "stopOnHttpError",
+            "type": "boolean",
+            "label": "Return error if HTTP request fails",
+            "required": true
+          },
+          {
+            "name": "timeout",
+            "type": "uinteger",
+            "label": "Timeout",
+            "validate": {
+              "min": 1,
+              "max": 300
+            }
+          },
+          {
+            "name": "allowRedirects",
+            "type": "boolean",
+            "label": "Allow redirects",
+            "required": true
+          },
+          {
+            "name": "shareCookies",
+            "type": "boolean",
+            "label": "Share cookies with other HTTP modules",
+            "required": true
+          },
+          {
+            "name": "requestCompressedContent",
+            "type": "boolean",
+            "label": "Request compressed content",
+            "required": true
+          },
+          {
+            "name": "inputMethod",
+            "type": "select",
+            "label": "Body input method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "dataStructure",
+                "jsonString"
+              ]
+            }
+          },
+          {
+            "name": "jsonStringBodyContent",
+            "type": "text",
+            "label": "Body content",
+            "required": true
+          },
+          {
+            "name": "paginationType",
+            "type": "select",
+            "label": "Pagination type",
+            "validate": {
+              "enum": [
+                "offsetBased",
+                "pageBased",
+                "urlBased",
+                "tokenBased"
+              ]
+            }
+          }
+        ],
+        "interface": [
+          {
+            "name": "data",
+            "label": "Data",
+            "type": "any"
+          },
+          {
+            "name": "statusCode",
+            "label": "Status Code",
+            "type": "number"
+          },
+          {
+            "name": "headers",
+            "label": "Headers",
+            "type": "collection",
+            "spec": [
+              {
+                "name": "content-length",
+                "label": "Content-Length",
+                "type": "text"
+              },
+              {
+                "name": "content-encoding",
+                "label": "Content-Encoding",
+                "type": "text"
+              },
+              {
+                "name": "content-type",
+                "label": "Content-Type",
+                "type": "text"
+              },
+              {
+                "name": "server",
+                "label": "Server",
+                "type": "text"
+              },
+              {
+                "name": "cache-control",
+                "label": "Cache-Control",
+                "type": "text"
+              },
+              {
+                "name": "set-cookie",
+                "label": "Set-Cookie",
+                "type": "array",
+                "spec": {
+                  "type": "text"
+                }
+              }
+            ]
+          }
+        ],
+        "advanced": true
+      }
+    },
+    {
+      "id": 6,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {
+        "type": 759386
+      },
+      "mapper": {
+        "json": "{{last(map(5.data.content; \"text\"; \"type\"; \"text\"))}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "a6e371be89c83ab6",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "type": {
+              "label": "복습노트"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "type": "udt",
+            "label": "Data structure"
+          }
+        ],
+        "expect": [
+          {
+            "name": "json",
+            "type": "text",
+            "label": "JSON string",
+            "required": true
+          }
+        ],
+        "interface": [
+          {
+            "name": "summary",
+            "label": "Summary",
+            "help": "",
+            "type": "text"
+          },
+          {
+            "spec": {
+              "type": "collection",
+              "spec": [
+                {
+                  "name": "name",
+                  "type": "text"
+                },
+                {
+                  "name": "definition",
+                  "type": "text"
+                },
+                {
+                  "name": "why_important",
+                  "type": "text"
+                },
+                {
+                  "name": "example",
+                  "type": "text"
+                }
+              ]
+            },
+            "name": "key_concepts",
+            "label": "Key concepts",
+            "help": "",
+            "type": "array"
+          },
+          {
+            "spec": {
+              "type": "collection",
+              "spec": [
+                {
+                  "name": "name",
+                  "type": "text"
+                },
+                {
+                  "name": "learned_on",
+                  "type": "text"
+                }
+              ]
+            },
+            "name": "prerequisites",
+            "label": "Prerequisites",
+            "help": "",
+            "type": "array"
+          },
+          {
+            "name": "note_text",
+            "label": "Note text",
+            "help": "",
+            "type": "text"
+          },
+          {
+            "spec": [
+              {
+                "name": "d1",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "question",
+                    "type": "text",
+                    "label": "Question"
+                  },
+                  {
+                    "name": "answer",
+                    "type": "text",
+                    "label": "Answer"
+                  }
+                ],
+                "label": "D 1"
+              },
+              {
+                "name": "d3",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "question",
+                    "type": "text",
+                    "label": "Question"
+                  },
+                  {
+                    "name": "answer",
+                    "type": "text",
+                    "label": "Answer"
+                  }
+                ],
+                "label": "D 3"
+              },
+              {
+                "name": "d7",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "question",
+                    "type": "text",
+                    "label": "Question"
+                  },
+                  {
+                    "name": "answer",
+                    "type": "text",
+                    "label": "Answer"
+                  }
+                ],
+                "label": "D 7"
+              },
+              {
+                "name": "d14",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "question",
+                    "type": "text",
+                    "label": "Question"
+                  },
+                  {
+                    "name": "answer",
+                    "type": "text",
+                    "label": "Answer"
+                  }
+                ],
+                "label": "D 14"
+              }
+            ],
+            "name": "remind",
+            "label": "Remind",
+            "help": "",
+            "type": "collection"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "module": "notion:createAPage",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 13922727
+      },
+      "mapper": {
+        "select": "list",
+        "database": "435c48ac-e945-8141-ab28-c9ec4b7e0dda",
+        "fields": {
+          "title": "{{3.$2}} {{3.$1}} p{{3.$3}}-{{3.$4}}",
+          "%40OSS": "{{join(map(6.key_concepts; \"name\"); \", \")}}",
+          "GFSj": "p{{3.$3}}-{{3.$4}}",
+          "ZXzz": "{{substring(6.summary; 0; 1900)}}",
+          "hU%5DV": {
+            "start": "{{parseDate(3.$1; \"YYYYMMDD\")}}",
+            "includeTime": false
+          },
+          "llYm": "{{join(map(6.prerequisites; \"name\"); \", \")}}",
+          "ySc%7C": "{{3.$2}}",
+          "%7BIxY": "{{substring(6.note_text; 0; 1900)}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "8fb96b9fdd2e7d91",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Notion Public connectionWOOK",
+              "data": {
+                "scoped": "true",
+                "connection": "notion2"
+              }
+            }
+          },
+          "expect": {
+            "select": {
+              "label": "Select from the list"
+            },
+            "database": {
+              "rpcSearch": {
+                "label": "다시봄 학습노트",
+                "value": "435c48ac-e945-8141-ab28-c9ec4b7e0dda"
+              },
+              "nested": [
+                {
+                  "name": "fields",
+                  "label": "Fields",
+                  "type": "collection",
+                  "spec": [
+                    {
+                      "name": "title",
+                      "label": "제목",
+                      "required": true,
+                      "metadata": {
+                        "type": "title"
+                      },
+                      "type": "text"
+                    },
+                    {
+                      "name": "%40OSS",
+                      "label": "중요 개념",
+                      "metadata": {
+                        "type": "rich_text"
+                      },
+                      "type": "text"
+                    },
+                    {
+                      "name": "GFSj",
+                      "label": "범위",
+                      "metadata": {
+                        "type": "rich_text"
+                      },
+                      "type": "text"
+                    },
+                    {
+                      "name": "ZXzz",
+                      "label": "요약",
+                      "metadata": {
+                        "type": "rich_text"
+                      },
+                      "type": "text"
+                    },
+                    {
+                      "name": "hU%5DV",
+                      "label": "날짜",
+                      "type": "collection",
+                      "spec": [
+                        {
+                          "name": "start",
+                          "label": "Start Time",
+                          "type": "date"
+                        },
+                        {
+                          "name": "end",
+                          "label": "End Time",
+                          "type": "date",
+                          "help": "Optional. Use only when entering a date range."
+                        },
+                        {
+                          "name": "includeTime",
+                          "label": "Include Time",
+                          "type": "select",
+                          "options": [
+                            {
+                              "label": "Yes",
+                              "value": true
+                            },
+                            {
+                              "label": "No",
+                              "value": false,
+                              "default": true
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "llYm",
+                      "label": "선수 지식",
+                      "metadata": {
+                        "type": "rich_text"
+                      },
+                      "type": "text"
+                    },
+                    {
+                      "name": "ySc%7C",
+                      "label": "과목",
+                      "metadata": {
+                        "type": "select"
+                      },
+                      "type": "select",
+                      "validate": false,
+                      "options": [
+                        {
+                          "label": "인공지능입문",
+                          "value": "인공지능입문"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "%7BIxY",
+                      "label": "복습노트",
+                      "metadata": {
+                        "type": "rich_text"
+                      },
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "fields": {
+              "nested": {
+                "hU%5DV": {
+                  "nested": {
+                    "includeTime": {
+                      "mode": "chose",
+                      "label": "No"
+                    }
+                  }
+                },
+                "ySc%7C": {
+                  "mode": "edit"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:notion2,notion3",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Enter a Database ID",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "list"
+              ]
+            }
+          },
+          {
+            "name": "database",
+            "type": "text",
+            "label": "Database ID",
+            "required": true
+          },
+          {
+            "name": "fields",
+            "type": "collection",
+            "label": "Fields",
+            "spec": [
+              {
+                "name": "title",
+                "type": "text",
+                "label": "제목",
+                "metadata": {
+                  "type": "title"
+                },
+                "required": true
+              },
+              {
+                "name": "%40OSS",
+                "type": "text",
+                "label": "중요 개념",
+                "metadata": {
+                  "type": "rich_text"
+                }
+              },
+              {
+                "name": "GFSj",
+                "type": "text",
+                "label": "범위",
+                "metadata": {
+                  "type": "rich_text"
+                }
+              },
+              {
+                "name": "ZXzz",
+                "type": "text",
+                "label": "요약",
+                "metadata": {
+                  "type": "rich_text"
+                }
+              },
+              {
+                "name": "hU%5DV",
+                "type": "collection",
+                "label": "날짜",
+                "spec": [
+                  {
+                    "name": "start",
+                    "type": "date",
+                    "label": "Start Time"
+                  },
+                  {
+                    "name": "end",
+                    "type": "date",
+                    "label": "End Time"
+                  },
+                  {
+                    "name": "includeTime",
+                    "type": "select",
+                    "label": "Include Time",
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "llYm",
+                "type": "text",
+                "label": "선수 지식",
+                "metadata": {
+                  "type": "rich_text"
+                }
+              },
+              {
+                "name": "ySc%7C",
+                "type": "select",
+                "label": "과목",
+                "metadata": {
+                  "type": "select"
+                }
+              },
+              {
+                "name": "%7BIxY",
+                "type": "text",
+                "label": "복습노트",
+                "metadata": {
+                  "type": "rich_text"
+                }
+              }
+            ]
+          }
+        ],
+        "interface": [
+          {
+            "name": "object",
+            "type": "text",
+            "label": "Object"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "label": "Database Item ID"
+          },
+          {
+            "name": "created_time",
+            "type": "date",
+            "label": "Created Time"
+          },
+          {
+            "name": "last_edited_time",
+            "type": "date",
+            "label": "Last Edited Time"
+          },
+          {
+            "name": "created_by",
+            "spec": [
+              {
+                "name": "object",
+                "type": "text",
+                "label": "Object"
+              },
+              {
+                "name": "id",
+                "type": "uuid",
+                "label": "ID"
+              }
+            ],
+            "type": "collection",
+            "label": "Created by"
+          },
+          {
+            "name": "last_edited_by",
+            "spec": [
+              {
+                "name": "object",
+                "type": "text",
+                "label": "Object"
+              },
+              {
+                "name": "id",
+                "type": "uuid",
+                "label": "ID"
+              }
+            ],
+            "type": "collection",
+            "label": "Last Edited by"
+          },
+          {
+            "name": "icon",
+            "spec": [
+              {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+              },
+              {
+                "name": "emoji",
+                "type": "text",
+                "label": "Emoji"
+              }
+            ],
+            "type": "collection",
+            "label": "Icon"
+          },
+          {
+            "name": "cover",
+            "spec": [
+              {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+              },
+              {
+                "name": "external",
+                "spec": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL"
+                  }
+                ],
+                "type": "collection",
+                "label": "External"
+              }
+            ],
+            "type": "collection",
+            "label": "Cover"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "label": "URL"
+          },
+          {
+            "name": "parent",
+            "spec": [
+              {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+              },
+              {
+                "name": "workspace",
+                "type": "boolean",
+                "label": "Workspace"
+              },
+              {
+                "name": "page_id",
+                "type": "text",
+                "label": "Page ID"
+              },
+              {
+                "name": "database_id",
+                "type": "text",
+                "label": "Database ID"
+              }
+            ],
+            "type": "collection",
+            "label": "Parent"
+          },
+          {
+            "name": "archived",
+            "type": "boolean",
+            "label": "Archived"
+          },
+          {
+            "name": "in_trash",
+            "type": "boolean",
+            "label": "In Trash"
+          },
+          {
+            "name": "properties",
+            "spec": {
+              "spec": [
+                {
+                  "name": "id",
+                  "type": "text",
+                  "label": "ID"
+                },
+                {
+                  "name": "type",
+                  "type": "text",
+                  "label": "Type"
+                },
+                {
+                  "name": "people",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "object",
+                        "type": "text",
+                        "label": "Object"
+                      },
+                      {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                      },
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name"
+                      },
+                      {
+                        "name": "avatar_url",
+                        "type": "text",
+                        "label": "Avatar Url"
+                      },
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "person",
+                        "spec": [
+                          {
+                            "name": "email",
+                            "type": "text",
+                            "label": "Email"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Person"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "People"
+                },
+                {
+                  "name": "url",
+                  "type": "text",
+                  "label": "URL"
+                },
+                {
+                  "name": "text",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "text",
+                        "spec": [
+                          {
+                            "name": "content",
+                            "type": "text",
+                            "label": "Content"
+                          },
+                          {
+                            "name": "link",
+                            "type": "text",
+                            "label": "Link"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Text"
+                      },
+                      {
+                        "name": "annotations",
+                        "spec": [
+                          {
+                            "name": "bold",
+                            "type": "boolean",
+                            "label": "Bold"
+                          },
+                          {
+                            "name": "italic",
+                            "type": "boolean",
+                            "label": "Italic"
+                          },
+                          {
+                            "name": "strikethrough",
+                            "type": "boolean",
+                            "label": "Strikethrough"
+                          },
+                          {
+                            "name": "underline",
+                            "type": "boolean",
+                            "label": "Underline"
+                          },
+                          {
+                            "name": "code",
+                            "type": "boolean",
+                            "label": "Code"
+                          },
+                          {
+                            "name": "color",
+                            "type": "text",
+                            "label": "Color"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Annotations"
+                      },
+                      {
+                        "name": "plain_text",
+                        "type": "text",
+                        "label": "Plain Text"
+                      },
+                      {
+                        "name": "href",
+                        "type": "text",
+                        "label": "Href"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Text"
+                },
+                {
+                  "name": "select",
+                  "spec": [
+                    {
+                      "name": "id",
+                      "type": "text",
+                      "label": "ID"
+                    },
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "label": "Name"
+                    },
+                    {
+                      "name": "color",
+                      "type": "text",
+                      "label": "Color"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Select"
+                },
+                {
+                  "name": "email",
+                  "type": "text",
+                  "label": "Email"
+                },
+                {
+                  "name": "phone_number",
+                  "type": "text",
+                  "label": "Phone Number"
+                },
+                {
+                  "name": "multi_select",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                      },
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Multi Select"
+                },
+                {
+                  "name": "date",
+                  "spec": [
+                    {
+                      "name": "start",
+                      "type": "text",
+                      "label": "Start"
+                    },
+                    {
+                      "name": "end",
+                      "type": "text",
+                      "label": "End"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Date"
+                },
+                {
+                  "name": "checkbox",
+                  "type": "boolean",
+                  "label": "Checkbox"
+                },
+                {
+                  "name": "number",
+                  "type": "number",
+                  "label": "Number"
+                },
+                {
+                  "name": "files",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Files"
+                },
+                {
+                  "name": "title",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "text",
+                        "spec": [
+                          {
+                            "name": "content",
+                            "type": "text",
+                            "label": "Content"
+                          },
+                          {
+                            "name": "link",
+                            "type": "text",
+                            "label": "Link"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Text"
+                      },
+                      {
+                        "name": "annotations",
+                        "spec": [
+                          {
+                            "name": "bold",
+                            "type": "boolean",
+                            "label": "Bold"
+                          },
+                          {
+                            "name": "italic",
+                            "type": "boolean",
+                            "label": "Italic"
+                          },
+                          {
+                            "name": "strikethrough",
+                            "type": "boolean",
+                            "label": "Strikethrough"
+                          },
+                          {
+                            "name": "underline",
+                            "type": "boolean",
+                            "label": "Underline"
+                          },
+                          {
+                            "name": "code",
+                            "type": "boolean",
+                            "label": "Code"
+                          },
+                          {
+                            "name": "color",
+                            "type": "text",
+                            "label": "Color"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Annotations"
+                      },
+                      {
+                        "name": "plain_text",
+                        "type": "text",
+                        "label": "Plain Text"
+                      },
+                      {
+                        "name": "href",
+                        "type": "text",
+                        "label": "Href"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Title"
+                },
+                {
+                  "name": "last_edited_time",
+                  "time": true,
+                  "type": "date",
+                  "label": "Last Edited Time"
+                },
+                {
+                  "name": "created_time",
+                  "time": true,
+                  "type": "date",
+                  "label": "Created Time"
+                },
+                {
+                  "name": "last_edited_by",
+                  "spec": [
+                    {
+                      "name": "object",
+                      "type": "text",
+                      "label": "Object"
+                    },
+                    {
+                      "name": "id",
+                      "type": "text",
+                      "label": "ID"
+                    },
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "label": "Name"
+                    },
+                    {
+                      "name": "avatar_url",
+                      "type": "text",
+                      "label": "Avatar Url"
+                    },
+                    {
+                      "name": "type",
+                      "type": "text",
+                      "label": "Type"
+                    },
+                    {
+                      "name": "person",
+                      "spec": [
+                        {
+                          "name": "email",
+                          "type": "text",
+                          "label": "Email"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Person"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Last Edited By"
+                },
+                {
+                  "name": "created_by",
+                  "spec": [
+                    {
+                      "name": "object",
+                      "type": "text",
+                      "label": "Object"
+                    },
+                    {
+                      "name": "id",
+                      "type": "text",
+                      "label": "ID"
+                    },
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "label": "Name"
+                    },
+                    {
+                      "name": "avatar_url",
+                      "type": "text",
+                      "label": "Avatar Url"
+                    },
+                    {
+                      "name": "type",
+                      "type": "text",
+                      "label": "Type"
+                    },
+                    {
+                      "name": "person",
+                      "spec": [
+                        {
+                          "name": "email",
+                          "type": "text",
+                          "label": "Email"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Person"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Created By"
+                },
+                {
+                  "name": "formula",
+                  "spec": [
+                    {
+                      "name": "type",
+                      "type": "text",
+                      "label": "Type"
+                    },
+                    {
+                      "name": "string",
+                      "type": "text",
+                      "label": "String"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Formula"
+                },
+                {
+                  "name": "relation",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Relation"
+                },
+                {
+                  "name": "label",
+                  "type": "text",
+                  "label": "Label"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Properties"
+          },
+          {
+            "name": "properties_value",
+            "label": "Properties Value",
+            "type": "collection",
+            "spec": [
+              {
+                "name": "중요 개념",
+                "label": "중요 개념",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              },
+              {
+                "name": "범위",
+                "label": "범위",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              },
+              {
+                "name": "요약",
+                "label": "요약",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              },
+              {
+                "name": "날짜",
+                "label": "날짜",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "start",
+                    "type": "date",
+                    "label": "Start"
+                  },
+                  {
+                    "name": "end",
+                    "type": "date",
+                    "label": "End"
+                  },
+                  {
+                    "name": "time_zone",
+                    "type": "text",
+                    "label": "Time Zone"
+                  }
+                ]
+              },
+              {
+                "name": "선수 지식",
+                "label": "선수 지식",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              },
+              {
+                "name": "과목",
+                "label": "과목",
+                "type": "collection",
+                "spec": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "label": "ID"
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Name"
+                  },
+                  {
+                    "name": "color",
+                    "type": "text",
+                    "label": "Color"
+                  }
+                ]
+              },
+              {
+                "name": "복습노트",
+                "label": "복습노트",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              },
+              {
+                "name": "제목",
+                "label": "제목",
+                "type": "array",
+                "spec": [
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "text",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                      },
+                      {
+                        "name": "link",
+                        "type": "text",
+                        "label": "Link"
+                      }
+                    ],
+                    "label": "Text"
+                  },
+                  {
+                    "name": "annotations",
+                    "type": "collection",
+                    "spec": [
+                      {
+                        "name": "bold",
+                        "type": "boolean",
+                        "label": "Bold"
+                      },
+                      {
+                        "name": "italic",
+                        "type": "boolean",
+                        "label": "Italic"
+                      },
+                      {
+                        "name": "strikethrough",
+                        "type": "boolean",
+                        "label": "Strikethrough"
+                      },
+                      {
+                        "name": "underline",
+                        "type": "boolean",
+                        "label": "Underline"
+                      },
+                      {
+                        "name": "code",
+                        "type": "boolean",
+                        "label": "Code"
+                      },
+                      {
+                        "name": "color",
+                        "type": "text",
+                        "label": "Color"
+                      }
+                    ],
+                    "label": "Annotations"
+                  },
+                  {
+                    "name": "plain_text",
+                    "type": "text",
+                    "label": "Plain Text"
+                  },
+                  {
+                    "name": "href",
+                    "type": "text",
+                    "label": "Href"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 13922829
+      },
+      "mapper": {
+        "mode": "select",
+        "insertUnformatted": false,
+        "valueInputOption": "USER_ENTERED",
+        "insertDataOption": "INSERT_ROWS",
+        "from": "drive",
+        "spreadsheetId": "/1TQgB_XjrUFQRncx36DKmB8QNpaOppQAzD0NGr3VdGAQ",
+        "sheetId": "복습일정",
+        "includesHeaders": true,
+        "useColumnHeaders": false,
+        "values": {
+          "0": "{{7.id}}",
+          "1": "{{3.$1}}",
+          "2": "{{3.$2}}",
+          "3": "p{{3.$3}}-{{3.$4}}",
+          "4": "{{parseNumber(3.$4) - parseNumber(3.$3) + 1}}",
+          "5": "{{7.url}}",
+          "6": "1",
+          "7": "{{formatDate(addDays(parseDate(3.$1; \"YYYYMMDD\"); 1); \"YYYYMMDD\")}}",
+          "8": "진행",
+          "9": "{{6.remind.d1.question}}",
+          "10": "{{6.remind.d1.answer}}",
+          "11": "{{6.remind.d3.question}}",
+          "12": "{{6.remind.d3.answer}}",
+          "13": "{{6.remind.d7.question}}",
+          "14": "{{6.remind.d7.answer}}",
+          "15": "{{6.remind.d14.question}}",
+          "16": "{{6.remind.d14.answer}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "99e5fa49d6aba07b",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              }
+            }
+          },
+          "expect": {
+            "mode": {
+              "label": "Search by path"
+            },
+            "insertUnformatted": {
+              "mode": "chose"
+            },
+            "valueInputOption": {
+              "mode": "chose",
+              "label": "User entered"
+            },
+            "insertDataOption": {
+              "mode": "chose",
+              "label": "Insert rows"
+            },
+            "from": {
+              "label": "My Drive"
+            },
+            "spreadsheetId": {
+              "path": [
+                "다시봄_복습"
+              ]
+            },
+            "sheetId": {
+              "label": "복습일정"
+            },
+            "includesHeaders": {
+              "label": "Yes"
+            },
+            "useColumnHeaders": {
+              "label": "No"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "mode",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "select",
+                "fromAll",
+                "map"
+              ]
+            }
+          },
+          {
+            "name": "insertUnformatted",
+            "type": "boolean",
+            "label": "Unformatted",
+            "required": true
+          },
+          {
+            "name": "valueInputOption",
+            "type": "select",
+            "label": "Value input option",
+            "required": true,
+            "validate": {
+              "enum": [
+                "USER_ENTERED",
+                "RAW"
+              ]
+            }
+          },
+          {
+            "name": "insertDataOption",
+            "type": "select",
+            "label": "Insert data option",
+            "validate": {
+              "enum": [
+                "INSERT_ROWS",
+                "OVERWRITE"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "file",
+            "label": "Spreadsheet Name",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "useColumnHeaders",
+            "type": "select",
+            "label": "Use column headers as IDs of the columns",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "values",
+            "type": "collection",
+            "label": "Values in columns",
+            "metadata": [
+              [
+                [
+                  "노트ID",
+                  "날짜",
+                  "과목",
+                  "범위",
+                  "쪽수",
+                  "Notion",
+                  "단계",
+                  "다음복습일",
+                  "상태",
+                  "Q1",
+                  "A1",
+                  "Q3",
+                  "A3",
+                  "Q7",
+                  "A7",
+                  "Q14",
+                  "A14",
+                  "마지막발송일"
+                ]
+              ]
+            ],
+            "spec": [
+              {
+                "name": "0",
+                "type": "text",
+                "label": "노트ID (A)"
+              },
+              {
+                "name": "1",
+                "type": "text",
+                "label": "날짜 (B)"
+              },
+              {
+                "name": "2",
+                "type": "text",
+                "label": "과목 (C)"
+              },
+              {
+                "name": "3",
+                "type": "text",
+                "label": "범위 (D)"
+              },
+              {
+                "name": "4",
+                "type": "text",
+                "label": "쪽수 (E)"
+              },
+              {
+                "name": "5",
+                "type": "text",
+                "label": "Notion (F)"
+              },
+              {
+                "name": "6",
+                "type": "text",
+                "label": "단계 (G)"
+              },
+              {
+                "name": "7",
+                "type": "text",
+                "label": "다음복습일 (H)"
+              },
+              {
+                "name": "8",
+                "type": "text",
+                "label": "상태 (I)"
+              },
+              {
+                "name": "9",
+                "type": "text",
+                "label": "Q1 (J)"
+              },
+              {
+                "name": "10",
+                "type": "text",
+                "label": "A1 (K)"
+              },
+              {
+                "name": "11",
+                "type": "text",
+                "label": "Q3 (L)"
+              },
+              {
+                "name": "12",
+                "type": "text",
+                "label": "A3 (M)"
+              },
+              {
+                "name": "13",
+                "type": "text",
+                "label": "Q7 (N)"
+              },
+              {
+                "name": "14",
+                "type": "text",
+                "label": "A7 (O)"
+              },
+              {
+                "name": "15",
+                "type": "text",
+                "label": "Q14 (P)"
+              },
+              {
+                "name": "16",
+                "type": "text",
+                "label": "A14 (Q)"
+              },
+              {
+                "name": "17",
+                "type": "text",
+                "label": "마지막발송일 (R)"
+              },
+              {
+                "name": "18",
+                "type": "text",
+                "label": "(S)"
+              },
+              {
+                "name": "19",
+                "type": "text",
+                "label": "(T)"
+              },
+              {
+                "name": "20",
+                "type": "text",
+                "label": "(U)"
+              },
+              {
+                "name": "21",
+                "type": "text",
+                "label": "(V)"
+              },
+              {
+                "name": "22",
+                "type": "text",
+                "label": "(W)"
+              },
+              {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+              },
+              {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+              },
+              {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 13922873
+      },
+      "mapper": {
+        "to": [
+          "me@example.com"
+        ],
+        "subject": "[다시봄] 오늘의 복습노트 · {{3.$2}} p{{3.$3}}-{{3.$4}}",
+        "bodyType": "rawHtml",
+        "content": "<h2>{{3.$2}} · {{3.$1}} · p{{3.$3}}-{{3.$4}}</h2>\r\n<p>{{replace(6.note_text; newline; \"<br>\")}}</p>\r\n<p><a href=\"{{7.url}}\">Notion에서 노트 보기</a></p>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "7d974da89209e290",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Gmail me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google-email"
+              }
+            }
+          },
+          "expect": {
+            "to": {
+              "mode": "chose",
+              "items": [
+                null
+              ]
+            },
+            "bodyType": {
+              "label": "Raw HTML"
+            },
+            "attachments": {
+              "mode": "chose"
+            },
+            "from": {
+              "mode": "chose",
+              "label": "Empty"
+            },
+            "cc": {
+              "mode": "chose"
+            },
+            "bcc": {
+              "mode": "chose"
+            },
+            "emailHeaders": {
+              "mode": "chose"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "to",
+            "type": "array",
+            "label": "To",
+            "required": true,
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "required": true,
+              "validate": true,
+              "name": "value"
+            }
+          },
+          {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+          },
+          {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "rawHtml",
+                "collection"
+              ]
+            }
+          },
+          {
+            "name": "attachments",
+            "type": "array",
+            "label": "Attachments",
+            "spec": {
+              "spec": [
+                {
+                  "name": "filename",
+                  "type": "filename",
+                  "label": "File name",
+                  "required": true,
+                  "semantic": "file:name"
+                },
+                {
+                  "name": "data",
+                  "type": "buffer",
+                  "label": "Data",
+                  "required": true,
+                  "semantic": "file:data"
+                }
+              ],
+              "type": "collection",
+              "label": "Attachment",
+              "name": "value"
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "From"
+          },
+          {
+            "name": "cc",
+            "type": "array",
+            "label": "CC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "bcc",
+            "type": "array",
+            "label": "BCC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "emailHeaders",
+            "type": "array",
+            "label": "Additional email headers",
+            "spec": {
+              "spec": [
+                {
+                  "name": "key",
+                  "type": "text",
+                  "label": "Key",
+                  "required": true
+                },
+                {
+                  "name": "value",
+                  "type": "text",
+                  "label": "Value"
+                }
+              ],
+              "type": "collection",
+              "label": "Email header",
+              "name": "value"
+            }
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "label": "Content"
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "module": "google-drive:moveAFileIntoAFolder",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 13922468
+      },
+      "mapper": {
+        "move": "drive",
+        "destination": "drive",
+        "select": "file",
+        "file": "{{1.id}}",
+        "folderId": "/16uTyQe8VfETSEfn6asuOH4oBVHCegFeJ/1-9TAIajyCOxBXZzeMAvlQbM-Vm9sM6_T"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2400,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "6855371b7f63963f",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google Drive me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google-drive"
+              }
+            }
+          },
+          "expect": {
+            "move": {
+              "label": "My Drive"
+            },
+            "destination": {
+              "label": "My Drive"
+            },
+            "select": {
+              "label": "File"
+            },
+            "file": {
+              "mode": "edit",
+              "path": []
+            },
+            "folderId": {
+              "mode": "chose",
+              "path": [
+                "다시봄",
+                "02_처리완료"
+              ]
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted,google-drive",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "move",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "New Drive Location",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Select File/Folder",
+            "required": true,
+            "validate": {
+              "enum": [
+                "file",
+                "folder"
+              ]
+            }
+          },
+          {
+            "name": "file",
+            "type": "file",
+            "label": "File ID",
+            "mode": "edit",
+            "required": true
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "New Folder Location",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}

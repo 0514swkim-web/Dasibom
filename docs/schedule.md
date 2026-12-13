@@ -10,34 +10,32 @@
 ## 체크리스트
 
 ### ~11/25 기초 설정
-- [ ] Make 계정 · 무료 플랜 operations 한도 확인
-- [ ] Google Drive 폴더 생성: `/01_업로드`, `/02_처리완료`
-- [ ] Notion 학습노트 DB 생성 ([data-model.md](data-model.md))
-- [ ] Google Sheets 생성: 진도 · 퀴즈기록 · 상태 · 요약 시트
-- [ ] Make에 Drive · Notion · Sheets · Gmail 연결
-- [ ] HTTP 모듈로 Claude API 호출 테스트 (짧은 PDF) ([claude-api.md](claude-api.md))
+- [x] Make 계정 · 시간대 Asia/Seoul 설정
+- [x] Google Drive 폴더 생성: `/01_업로드`, `/02_처리완료`
+- [x] Notion 학습노트 DB 생성 (다시봄 학습노트)
+- [x] Google Sheets 생성: `복습일정` · `진도` 탭 (퀴즈기록 · 상태 · 요약은 C · D와 함께 보류)
+- [x] Make에 Drive · Notion · Sheets · Gmail 연결
+- [x] HTTP 모듈로 Claude API 호출 테스트
 
 ### 12/4 기획안 발표
-- [ ] PPT 5~10장 정리 (`docs/proposal/`)
-- 시나리오 시연은 발표 이후로 변경 (구현 후 실행 화면 캡처 → `screenshots/`, 최종 제출 시연 영상에 포함)
+- [x] PPT 정리 (`docs/proposal/`)
 
 ### 12/13 시나리오 A · B 구현 (C · D는 설계)
-- [ ] A: 파일명 정규식 파싱 확인
-- [ ] A: PDF → Claude → JSON 파싱 → Notion 저장
-- [ ] A: 진도 시트 갱신, 당일 노트 메일, 처리완료 폴더 이동
-- [ ] A: Error Handler (5번 · 7번) + 실패 알림 메일
-- [ ] B: 정상 모드 리마인드 메일 발송
-- [ ] B: 하루 상한 적용
-- [ ] C: 웹훅 버튼 링크 생성 (B 메일 안에)
-- [ ] C: 답안 / 자기 평가 / 쉬기 분기
-- [ ] C: 다음 복습일 재계산, 상태 시트 마지막 활동일 갱신
-- [ ] B: 가벼운 · 복귀 모드 분기
-- [ ] D: 요약 시트 수식, 보완 노트 생성, 주간 리포트 (선택)
+- [x] A: 파일명 정규식 파싱 확인 (`.pdf.pdf` 허용)
+- [x] A: PDF → Claude → JSON 파싱 → Notion 저장
+- [x] A: 복습일정 행 추가, 당일 노트 메일, 처리완료 폴더 이동
+- [ ] A: Error Handler + 실패 알림 메일 → 향후 과제
+- [x] B: 리마인드 메일 발송, 단계 · 다음 복습일 갱신 (매일 08:00 Active)
+- [x] B: 하루 상한 5개, 밀린 복습 먼저
+- [x] 진도: 시트 QUERY 수식 집계
+- [ ] C: 웹훅 버튼 응답, 가벼운 · 복귀 모드 → 설계만 (`scenarios/C-response`)
+- [ ] D: 정답률 집계, 보완 노트, 주간 리포트 → 설계만 (`scenarios/D-weekly`)
 
-### 12/13 18:00 최종 제출
-- [ ] 시나리오 A~D 블루프린트 Export → `blueprints/` (API 키 제거 확인)
-- [ ] 실행 화면 캡처 → `screenshots/`
-- [ ] 시연 영상 녹화
-- [ ] 사이버캠퍼스 제출
+### 12/13 최종 제출
+- [x] 시나리오 A · B 블루프린트 Export → `blueprints/` (API 키 · 메일 주소 제거)
+- [x] 실행 화면 캡처 → `screenshots/`
+- [x] 시연 영상 녹화 (자막 편집, 3분 56초)
+- [x] 최종 보고서 → `docs/report/`
+- [x] 사이버캠퍼스 제출
 
 ### 12/16 13:00 천양홀(101호) 출석

@@ -1,5 +1,7 @@
 # 시나리오 A · 파일이 올라오면 노트를 만든다
 
+> **구현 결과 (12/13)**: 아래는 기획 단계 설계다. 실제로는 Watch Files → Text Parser → Download → HTTP(Claude) → Parse JSON → Notion → Sheets Add a Row → Gmail → Move a File, 9개 모듈로 만들었다. 이전 노트 검색(Notion Search)과 Error Handler는 빼고, 진도는 시트 수식으로 집계한다. 설정은 [docs/make/BUILD-GUIDE.md](../../docs/make/BUILD-GUIDE.md), 블루프린트는 [blueprints/A-upload.json](../../blueprints/A-upload.json).
+
 - **트리거**: Google Drive › Watch Files in a Folder (`/01_업로드`)
 - **우선순위**: 필수 · 12/4 발표 시연 대상
 

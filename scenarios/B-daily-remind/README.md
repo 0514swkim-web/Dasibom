@@ -1,5 +1,7 @@
 # 시나리오 B · 매일 아침, 오늘 분량만 보낸다
 
+> **구현 결과 (12/13)**: 아래는 기획 단계 설계다. 실제로는 Sheets Search Rows(다음복습일 ≤ 오늘, 상태 = 진행, 오래된 순 최대 5개) → Update a Row(단계 +1, 다음 복습일 미루기) → Text Aggregator → Gmail, 4개 모듈로 만들었다. 가벼운 · 복귀 모드는 C와 함께 설계로 남겼다. 블루프린트는 [blueprints/B-daily-remind.json](../../blueprints/B-daily-remind.json).
+
 - **트리거**: Schedule · 매일 08:00
 - **우선순위**: 필수 (정상 · 가벼운 모드, 하루 상한) / 가능하면 (복귀 모드)
 

@@ -1,0 +1,1372 @@
+{
+  "name": "다시봄 B 매일 리마인드",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 13922829
+      },
+      "mapper": {
+        "from": "drive",
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING",
+        "limit": "5",
+        "spreadsheetId": "1TQgB_XjrUFQRncx36DKmB8QNpaOppQAzD0NGr3VdGAQ",
+        "sheetId": "복습일정",
+        "includesHeaders": true,
+        "tableFirstRow": "A1:CZ1",
+        "filter": [
+          [
+            {
+              "a": "H",
+              "o": "number:lessorequal",
+              "b": "{{formatDate(now; \"YYYYMMDD\")}}"
+            },
+            {
+              "a": "I",
+              "o": "text:equal",
+              "b": "진행"
+            }
+          ]
+        ],
+        "orderBy": "H",
+        "sortOrder": "asc",
+        "fieldType": "string"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "f92675f8283bb3f5",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              }
+            }
+          },
+          "expect": {
+            "from": {
+              "label": "Select from My Drive"
+            },
+            "valueRenderOption": {
+              "mode": "chose",
+              "label": "Formatted value"
+            },
+            "dateTimeRenderOption": {
+              "mode": "chose",
+              "label": "Formatted string"
+            },
+            "spreadsheetId": {
+              "mode": "chose",
+              "label": "다시봄_복습"
+            },
+            "sheetId": {
+              "mode": "chose",
+              "label": "복습일정"
+            },
+            "includesHeaders": {
+              "mode": "chose",
+              "label": "Yes"
+            },
+            "tableFirstRow": {
+              "label": "A-CZ"
+            },
+            "orderBy": {
+              "mode": "chose",
+              "label": "다음복습일 (H)"
+            },
+            "sortOrder": {
+              "mode": "chose",
+              "label": "Ascending"
+            },
+            "fieldType": {
+              "mode": "chose",
+              "label": "String"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share"
+              ]
+            }
+          },
+          {
+            "name": "valueRenderOption",
+            "type": "select",
+            "label": "Value render option",
+            "validate": {
+              "enum": [
+                "FORMATTED_VALUE",
+                "UNFORMATTED_VALUE",
+                "FORMULA"
+              ]
+            }
+          },
+          {
+            "name": "dateTimeRenderOption",
+            "type": "select",
+            "label": "Date and time render option",
+            "validate": {
+              "enum": [
+                "SERIAL_NUMBER",
+                "FORMATTED_STRING"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit"
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "select",
+            "label": "Spreadsheet Name",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "tableFirstRow",
+            "type": "select",
+            "label": "Column range",
+            "required": true,
+            "validate": {
+              "enum": [
+                "A1:Z1",
+                "A1:BZ1",
+                "A1:CZ1",
+                "A1:DZ1",
+                "A1:MZ1",
+                "A1:ZZ1",
+                "A1:AZZ1",
+                "A1:BZZ1",
+                "A1:CZZ1",
+                "A1:DZZ1",
+                "A1:MZZ1",
+                "A1:ZZZ1"
+              ]
+            }
+          },
+          {
+            "name": "filter",
+            "type": "filter",
+            "label": "Filter",
+            "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+          },
+          {
+            "name": "orderBy",
+            "type": "select",
+            "label": "Order by"
+          },
+          {
+            "name": "sortOrder",
+            "type": "select",
+            "label": "Sort order",
+            "validate": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "fieldType",
+            "type": "select",
+            "label": "Field Type",
+            "validate": {
+              "enum": [
+                "string",
+                "number",
+                "date"
+              ]
+            }
+          }
+        ],
+        "interface": [
+          {
+            "name": "__IMTLENGTH__",
+            "label": "Total number of bundles",
+            "type": "uinteger"
+          },
+          {
+            "name": "__IMTINDEX__",
+            "label": "Bundle order position",
+            "type": "uinteger"
+          },
+          {
+            "name": "__ROW_NUMBER__",
+            "label": "Row number",
+            "type": "number"
+          },
+          {
+            "name": "__SPREADSHEET_ID__",
+            "label": "Spreadsheet ID",
+            "type": "text"
+          },
+          {
+            "name": "__SHEET__",
+            "label": "Sheet",
+            "type": "text"
+          },
+          {
+            "name": "0",
+            "label": "노트ID (A)",
+            "type": "text"
+          },
+          {
+            "name": "1",
+            "label": "날짜 (B)",
+            "type": "text"
+          },
+          {
+            "name": "2",
+            "label": "과목 (C)",
+            "type": "text"
+          },
+          {
+            "name": "3",
+            "label": "범위 (D)",
+            "type": "text"
+          },
+          {
+            "name": "4",
+            "label": "쪽수 (E)",
+            "type": "text"
+          },
+          {
+            "name": "5",
+            "label": "Notion (F)",
+            "type": "text"
+          },
+          {
+            "name": "6",
+            "label": "단계 (G)",
+            "type": "text"
+          },
+          {
+            "name": "7",
+            "label": "다음복습일 (H)",
+            "type": "text"
+          },
+          {
+            "name": "8",
+            "label": "상태 (I)",
+            "type": "text"
+          },
+          {
+            "name": "9",
+            "label": "Q1 (J)",
+            "type": "text"
+          },
+          {
+            "name": "10",
+            "label": "A1 (K)",
+            "type": "text"
+          },
+          {
+            "name": "11",
+            "label": "Q3 (L)",
+            "type": "text"
+          },
+          {
+            "name": "12",
+            "label": "A3 (M)",
+            "type": "text"
+          },
+          {
+            "name": "13",
+            "label": "Q7 (N)",
+            "type": "text"
+          },
+          {
+            "name": "14",
+            "label": "A7 (O)",
+            "type": "text"
+          },
+          {
+            "name": "15",
+            "label": "Q14 (P)",
+            "type": "text"
+          },
+          {
+            "name": "16",
+            "label": "A14 (Q)",
+            "type": "text"
+          },
+          {
+            "name": "17",
+            "label": "마지막발송일 (R)",
+            "type": "text"
+          },
+          {
+            "name": "18",
+            "label": "(S)",
+            "type": "text"
+          },
+          {
+            "name": "19",
+            "label": "(T)",
+            "type": "text"
+          },
+          {
+            "name": "20",
+            "label": "(U)",
+            "type": "text"
+          },
+          {
+            "name": "21",
+            "label": "(V)",
+            "type": "text"
+          },
+          {
+            "name": "22",
+            "label": "(W)",
+            "type": "text"
+          },
+          {
+            "name": "23",
+            "label": "(X)",
+            "type": "text"
+          },
+          {
+            "name": "24",
+            "label": "(Y)",
+            "type": "text"
+          },
+          {
+            "name": "25",
+            "label": "(Z)",
+            "type": "text"
+          },
+          {
+            "name": "26",
+            "label": "(AA)",
+            "type": "text"
+          },
+          {
+            "name": "27",
+            "label": "(AB)",
+            "type": "text"
+          },
+          {
+            "name": "28",
+            "label": "(AC)",
+            "type": "text"
+          },
+          {
+            "name": "29",
+            "label": "(AD)",
+            "type": "text"
+          },
+          {
+            "name": "30",
+            "label": "(AE)",
+            "type": "text"
+          },
+          {
+            "name": "31",
+            "label": "(AF)",
+            "type": "text"
+          },
+          {
+            "name": "32",
+            "label": "(AG)",
+            "type": "text"
+          },
+          {
+            "name": "33",
+            "label": "(AH)",
+            "type": "text"
+          },
+          {
+            "name": "34",
+            "label": "(AI)",
+            "type": "text"
+          },
+          {
+            "name": "35",
+            "label": "(AJ)",
+            "type": "text"
+          },
+          {
+            "name": "36",
+            "label": "(AK)",
+            "type": "text"
+          },
+          {
+            "name": "37",
+            "label": "(AL)",
+            "type": "text"
+          },
+          {
+            "name": "38",
+            "label": "(AM)",
+            "type": "text"
+          },
+          {
+            "name": "39",
+            "label": "(AN)",
+            "type": "text"
+          },
+          {
+            "name": "40",
+            "label": "(AO)",
+            "type": "text"
+          },
+          {
+            "name": "41",
+            "label": "(AP)",
+            "type": "text"
+          },
+          {
+            "name": "42",
+            "label": "(AQ)",
+            "type": "text"
+          },
+          {
+            "name": "43",
+            "label": "(AR)",
+            "type": "text"
+          },
+          {
+            "name": "44",
+            "label": "(AS)",
+            "type": "text"
+          },
+          {
+            "name": "45",
+            "label": "(AT)",
+            "type": "text"
+          },
+          {
+            "name": "46",
+            "label": "(AU)",
+            "type": "text"
+          },
+          {
+            "name": "47",
+            "label": "(AV)",
+            "type": "text"
+          },
+          {
+            "name": "48",
+            "label": "(AW)",
+            "type": "text"
+          },
+          {
+            "name": "49",
+            "label": "(AX)",
+            "type": "text"
+          },
+          {
+            "name": "50",
+            "label": "(AY)",
+            "type": "text"
+          },
+          {
+            "name": "51",
+            "label": "(AZ)",
+            "type": "text"
+          },
+          {
+            "name": "52",
+            "label": "(BA)",
+            "type": "text"
+          },
+          {
+            "name": "53",
+            "label": "(BB)",
+            "type": "text"
+          },
+          {
+            "name": "54",
+            "label": "(BC)",
+            "type": "text"
+          },
+          {
+            "name": "55",
+            "label": "(BD)",
+            "type": "text"
+          },
+          {
+            "name": "56",
+            "label": "(BE)",
+            "type": "text"
+          },
+          {
+            "name": "57",
+            "label": "(BF)",
+            "type": "text"
+          },
+          {
+            "name": "58",
+            "label": "(BG)",
+            "type": "text"
+          },
+          {
+            "name": "59",
+            "label": "(BH)",
+            "type": "text"
+          },
+          {
+            "name": "60",
+            "label": "(BI)",
+            "type": "text"
+          },
+          {
+            "name": "61",
+            "label": "(BJ)",
+            "type": "text"
+          },
+          {
+            "name": "62",
+            "label": "(BK)",
+            "type": "text"
+          },
+          {
+            "name": "63",
+            "label": "(BL)",
+            "type": "text"
+          },
+          {
+            "name": "64",
+            "label": "(BM)",
+            "type": "text"
+          },
+          {
+            "name": "65",
+            "label": "(BN)",
+            "type": "text"
+          },
+          {
+            "name": "66",
+            "label": "(BO)",
+            "type": "text"
+          },
+          {
+            "name": "67",
+            "label": "(BP)",
+            "type": "text"
+          },
+          {
+            "name": "68",
+            "label": "(BQ)",
+            "type": "text"
+          },
+          {
+            "name": "69",
+            "label": "(BR)",
+            "type": "text"
+          },
+          {
+            "name": "70",
+            "label": "(BS)",
+            "type": "text"
+          },
+          {
+            "name": "71",
+            "label": "(BT)",
+            "type": "text"
+          },
+          {
+            "name": "72",
+            "label": "(BU)",
+            "type": "text"
+          },
+          {
+            "name": "73",
+            "label": "(BV)",
+            "type": "text"
+          },
+          {
+            "name": "74",
+            "label": "(BW)",
+            "type": "text"
+          },
+          {
+            "name": "75",
+            "label": "(BX)",
+            "type": "text"
+          },
+          {
+            "name": "76",
+            "label": "(BY)",
+            "type": "text"
+          },
+          {
+            "name": "77",
+            "label": "(BZ)",
+            "type": "text"
+          },
+          {
+            "name": "78",
+            "label": "(CA)",
+            "type": "text"
+          },
+          {
+            "name": "79",
+            "label": "(CB)",
+            "type": "text"
+          },
+          {
+            "name": "80",
+            "label": "(CC)",
+            "type": "text"
+          },
+          {
+            "name": "81",
+            "label": "(CD)",
+            "type": "text"
+          },
+          {
+            "name": "82",
+            "label": "(CE)",
+            "type": "text"
+          },
+          {
+            "name": "83",
+            "label": "(CF)",
+            "type": "text"
+          },
+          {
+            "name": "84",
+            "label": "(CG)",
+            "type": "text"
+          },
+          {
+            "name": "85",
+            "label": "(CH)",
+            "type": "text"
+          },
+          {
+            "name": "86",
+            "label": "(CI)",
+            "type": "text"
+          },
+          {
+            "name": "87",
+            "label": "(CJ)",
+            "type": "text"
+          },
+          {
+            "name": "88",
+            "label": "(CK)",
+            "type": "text"
+          },
+          {
+            "name": "89",
+            "label": "(CL)",
+            "type": "text"
+          },
+          {
+            "name": "90",
+            "label": "(CM)",
+            "type": "text"
+          },
+          {
+            "name": "91",
+            "label": "(CN)",
+            "type": "text"
+          },
+          {
+            "name": "92",
+            "label": "(CO)",
+            "type": "text"
+          },
+          {
+            "name": "93",
+            "label": "(CP)",
+            "type": "text"
+          },
+          {
+            "name": "94",
+            "label": "(CQ)",
+            "type": "text"
+          },
+          {
+            "name": "95",
+            "label": "(CR)",
+            "type": "text"
+          },
+          {
+            "name": "96",
+            "label": "(CS)",
+            "type": "text"
+          },
+          {
+            "name": "97",
+            "label": "(CT)",
+            "type": "text"
+          },
+          {
+            "name": "98",
+            "label": "(CU)",
+            "type": "text"
+          },
+          {
+            "name": "99",
+            "label": "(CV)",
+            "type": "text"
+          },
+          {
+            "name": "100",
+            "label": "(CW)",
+            "type": "text"
+          },
+          {
+            "name": "101",
+            "label": "(CX)",
+            "type": "text"
+          },
+          {
+            "name": "102",
+            "label": "(CY)",
+            "type": "text"
+          },
+          {
+            "name": "103",
+            "label": "(CZ)",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:updateRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 13922829
+      },
+      "mapper": {
+        "mode": "select",
+        "valueInputOption": "USER_ENTERED",
+        "from": "drive",
+        "spreadsheetId": "/1TQgB_XjrUFQRncx36DKmB8QNpaOppQAzD0NGr3VdGAQ",
+        "sheetId": "복습일정",
+        "rowNumber": "{{1.`__ROW_NUMBER__`}}",
+        "includesHeaders": true,
+        "useColumnHeaders": false,
+        "values": {
+          "6": "{{parseNumber(1.`6`) + 1}}",
+          "7": "{{if(1.`6` >= 4; ; formatDate(addDays(now; switch(1.`6`; 1; 2; 2; 4; 3; 7)); \"YYYYMMDD\"))}}",
+          "8": "{{if(1.단계 >= 4; \"완료\"; \"진행\")}}",
+          "17": "{{formatDate(now; \"YYYY-MM-DD\")}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "a32bda45b9d0b26d",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Google me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              }
+            }
+          },
+          "expect": {
+            "mode": {
+              "label": "Search by path"
+            },
+            "valueInputOption": {
+              "mode": "chose",
+              "label": "User entered"
+            },
+            "from": {
+              "label": "My Drive"
+            },
+            "spreadsheetId": {
+              "path": [
+                "다시봄_복습"
+              ]
+            },
+            "sheetId": {
+              "label": "복습일정"
+            },
+            "includesHeaders": {
+              "label": "Yes"
+            },
+            "useColumnHeaders": {
+              "label": "No"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "mode",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "select",
+                "fromAll",
+                "map"
+              ]
+            }
+          },
+          {
+            "name": "valueInputOption",
+            "type": "select",
+            "label": "Value input option",
+            "required": true,
+            "validate": {
+              "enum": [
+                "USER_ENTERED",
+                "RAW"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "file",
+            "label": "Spreadsheet Name",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "rowNumber",
+            "type": "uinteger",
+            "label": "Row number",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "useColumnHeaders",
+            "type": "select",
+            "label": "Use column headers as IDs of the columns",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "values",
+            "type": "collection",
+            "label": "Values in columns",
+            "metadata": [
+              [
+                [
+                  "노트ID",
+                  "날짜",
+                  "과목",
+                  "범위",
+                  "쪽수",
+                  "Notion",
+                  "단계",
+                  "다음복습일",
+                  "상태",
+                  "Q1",
+                  "A1",
+                  "Q3",
+                  "A3",
+                  "Q7",
+                  "A7",
+                  "Q14",
+                  "A14",
+                  "마지막발송일"
+                ]
+              ]
+            ],
+            "spec": [
+              {
+                "name": "0",
+                "type": "text",
+                "label": "노트ID (A)"
+              },
+              {
+                "name": "1",
+                "type": "text",
+                "label": "날짜 (B)"
+              },
+              {
+                "name": "2",
+                "type": "text",
+                "label": "과목 (C)"
+              },
+              {
+                "name": "3",
+                "type": "text",
+                "label": "범위 (D)"
+              },
+              {
+                "name": "4",
+                "type": "text",
+                "label": "쪽수 (E)"
+              },
+              {
+                "name": "5",
+                "type": "text",
+                "label": "Notion (F)"
+              },
+              {
+                "name": "6",
+                "type": "text",
+                "label": "단계 (G)"
+              },
+              {
+                "name": "7",
+                "type": "text",
+                "label": "다음복습일 (H)"
+              },
+              {
+                "name": "8",
+                "type": "text",
+                "label": "상태 (I)"
+              },
+              {
+                "name": "9",
+                "type": "text",
+                "label": "Q1 (J)"
+              },
+              {
+                "name": "10",
+                "type": "text",
+                "label": "A1 (K)"
+              },
+              {
+                "name": "11",
+                "type": "text",
+                "label": "Q3 (L)"
+              },
+              {
+                "name": "12",
+                "type": "text",
+                "label": "A3 (M)"
+              },
+              {
+                "name": "13",
+                "type": "text",
+                "label": "Q7 (N)"
+              },
+              {
+                "name": "14",
+                "type": "text",
+                "label": "A7 (O)"
+              },
+              {
+                "name": "15",
+                "type": "text",
+                "label": "Q14 (P)"
+              },
+              {
+                "name": "16",
+                "type": "text",
+                "label": "A14 (Q)"
+              },
+              {
+                "name": "17",
+                "type": "text",
+                "label": "마지막발송일 (R)"
+              },
+              {
+                "name": "18",
+                "type": "text",
+                "label": "(S)"
+              },
+              {
+                "name": "19",
+                "type": "text",
+                "label": "(T)"
+              },
+              {
+                "name": "20",
+                "type": "text",
+                "label": "(U)"
+              },
+              {
+                "name": "21",
+                "type": "text",
+                "label": "(V)"
+              },
+              {
+                "name": "22",
+                "type": "text",
+                "label": "(W)"
+              },
+              {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+              },
+              {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+              },
+              {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:TextAggregator",
+      "version": 1,
+      "parameters": {
+        "rowSeparator": "",
+        "feeder": 1
+      },
+      "mapper": {
+        "value": "<h3>{{1.`2`}} {{1.`3`}} · {{1.`6`}}단계 복습</h3>\n<p><b>Q.</b> {{switch(1.`6`; 1; 1.`9`; 2; 1.`11`; 3; 1.`13`; 4; 1.`15`)}}</p>\n<p style=\"color:#999\">정답 · 해설: {{switch(1.`6`; 1; 1.`10`; 2; 1.`12`; 3; 1.`14`; 4; 1.`16`)}}</p>\n<p><a href=\"{{1.`5`}}\">노트 다시 보기</a></p><hr>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "4989963a94b221c4",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "rowSeparator": {
+              "label": "Empty"
+            }
+          },
+          "extra": {
+            "feeder": {
+              "label": "Google Sheets - Search Rows [1]"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rowSeparator",
+            "type": "select",
+            "label": "Row separator",
+            "validate": {
+              "enum": [
+                "\n",
+                "\t",
+                "other"
+              ]
+            }
+          }
+        ],
+        "expect": [
+          {
+            "name": "value",
+            "type": "text",
+            "label": "Text"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 13922873
+      },
+      "mapper": {
+        "to": "me@example.com",
+        "subject": "[다시봄] 오늘의 복습 · {{formatDate(now; \"M월 D일\")}}",
+        "bodyType": "rawHtml",
+        "content": "<p>오늘 다시 볼 노트입니다. 5분이면 충분해요.</p>{{3.text}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "9ca5e1a6d4adac39",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "김선욱's Gmail me@example.com",
+              "data": {
+                "scoped": "true",
+                "connection": "google-email"
+              }
+            }
+          },
+          "expect": {
+            "to": {
+              "mode": "edit",
+              "items": [
+                null
+              ]
+            },
+            "bodyType": {
+              "label": "Raw HTML"
+            },
+            "attachments": {
+              "mode": "chose"
+            },
+            "from": {
+              "mode": "chose"
+            },
+            "cc": {
+              "mode": "chose"
+            },
+            "bcc": {
+              "mode": "chose"
+            },
+            "emailHeaders": {
+              "mode": "chose"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "to",
+            "type": "array",
+            "label": "To",
+            "required": true,
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "required": true,
+              "validate": true,
+              "name": "value"
+            }
+          },
+          {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+          },
+          {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "rawHtml",
+                "collection"
+              ]
+            }
+          },
+          {
+            "name": "attachments",
+            "type": "array",
+            "label": "Attachments",
+            "spec": {
+              "spec": [
+                {
+                  "name": "filename",
+                  "type": "filename",
+                  "label": "File name",
+                  "required": true,
+                  "semantic": "file:name"
+                },
+                {
+                  "name": "data",
+                  "type": "buffer",
+                  "label": "Data",
+                  "required": true,
+                  "semantic": "file:data"
+                }
+              ],
+              "type": "collection",
+              "label": "Attachment",
+              "name": "value"
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "From"
+          },
+          {
+            "name": "cc",
+            "type": "array",
+            "label": "CC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "bcc",
+            "type": "array",
+            "label": "BCC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "emailHeaders",
+            "type": "array",
+            "label": "Additional email headers",
+            "spec": {
+              "spec": [
+                {
+                  "name": "key",
+                  "type": "text",
+                  "label": "Key",
+                  "required": true
+                },
+                {
+                  "name": "value",
+                  "type": "text",
+                  "label": "Value"
+                }
+              ],
+              "type": "collection",
+              "label": "Email header",
+              "name": "value"
+            }
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "label": "Content"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}
